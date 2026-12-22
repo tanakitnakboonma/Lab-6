@@ -8,7 +8,8 @@ Repository Lab 05 (`jfet-analyzer`) ตามใบงาน Lab 06 (ENG29 2121)
 - ผู้จัดทำ: Tanakit Nakboonma (6806477) — งานเดี่ยว
 - วันที่ตรวจ: 22 ธันวาคม 2569
 - สภาพแวดล้อม: Windows, Python 3.12.7, Flask 3.1.3, matplotlib 3.11.1
-- วิธีรันระบบ: `python -m src.webapp` แล้วเปิด <http://127.0.0.1:5000>
+- วิธีรันระบบ: `python -m src.webapp` (หรือ `python src/webapp.py`, `python app.py`, `run.bat`)
+  แล้วเปิด URL ที่แสดง เช่น <http://127.0.0.1:5000> (ถ้า port ซ้ำจะเลื่อนเป็น 5001 โดยอัตโนมัติ)
 - วิธีตรวจอัตโนมัติ: `python -m src.verify_lab06` และ `python -m src.verify_web`
 - ภาพหน้าจอทั้งหมดในเอกสารนี้ capture จาก Web UI จริงที่รันบน Flask
   (ไม่ใช่ภาพ mockup) และอยู่ในโฟลเดอร์ [`screenshots/`](screenshots/)
@@ -535,9 +536,12 @@ Transfer/Load Line เปลี่ยนจุด Q เป็นสีส้ม 
 # 1) ติดตั้ง dependency
 python -m pip install -r requirements.txt
 
-# 2) รัน Web App
+# 2) รัน Web App (เลือกวิธีใดวิธีหนึ่ง; ถ้า port 5000 ถูกใช้จะเลื่อนไป 5001 อัตโนมัติ)
 python -m src.webapp
-# เปิด http://127.0.0.1:5000
+python src/webapp.py
+python app.py
+# หรือดับเบิลคลิก run.bat บน Windows
+# เปิด URL ที่เซิร์ฟเวอร์พิมพ์ เช่น http://127.0.0.1:5000
 
 # 3) ตรวจ EE01–EE09 + Model limits + Sensitivity direction (ไม่ต้องเปิดเบราว์เซอร์)
 python -m src.verify_lab06

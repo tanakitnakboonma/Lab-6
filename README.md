@@ -48,12 +48,32 @@ DC Q-point ของ **JFET, d-MOSFET และ e-MOSFET** ผ่านวงจ
 ต้องใช้ Python 3.10 ขึ้นไป (พัฒนาและทดสอบบน Python 3.12.7)
 
 ```powershell
-# จากโฟลเดอร์ jfet-analyzer/
+# 1) cd เข้าโฟลเดอร์โปรเจกต์ (โฟลเดอร์ที่มี src/, templates/, requirements.txt)
 python -m pip install -r requirements.txt
-python -m src.webapp
+
+# 2) เริ่มเซิร์ฟเวอร์ (เลือกวิธีใดวิธีหนึ่ง)
+python -m src.webapp    # วิธีหลัก
+python src/webapp.py    # รันไฟล์ตรง ๆ (เช่นกด Run ใน IDE)
+python app.py           # entry point ที่ root
 ```
 
+บน Windows สามารถดับเบิลคลิก **`run.bat`** ได้เลย ระบบจะตรวจ Python/Flask
+และติดตั้ง dependency ให้ก่อนหากยังไม่มี
+
 แล้วเปิดเบราว์เซอร์ที่ **<http://127.0.0.1:5000>**
+ถ้า port 5000 ถูกโปรแกรมอื่นใช้อยู่ ระบบจะเลือก port ถัดไป (5001, 5002, ...)
+ให้อัตโนมัติและพิมพ์ URL ที่ใช้จริงบนหน้าจอ กำหนด port เองได้ด้วย
+`$env:PORT=8080; python -m src.webapp`
+
+**แก้ปัญหาเบื้องต้น**
+
+- `ModuleNotFoundError: No module named 'flask'` → ยังไม่ได้ติดตั้ง dependency:
+  `python -m pip install -r requirements.txt`
+- `ModuleNotFoundError: No module named 'src'` → ยังไม่ได้ `cd` เข้าโฟลเดอร์โปรเจกต์
+  (โฟลเดอร์ที่มี `src/` อยู่ข้างใน)
+- เปิด `http://127.0.0.1:5000` ไม่ได้ → ดู URL ที่เซิร์ฟเวอร์พิมพ์ตอนเริ่ม (อาจเป็น 5001)
+  และต้องเปิดหน้าต่างเซิร์ฟเวอร์ค้างไว้ระหว่างใช้งาน
+- ห้ามเปิด `templates/index.html` ด้วย `file://` โดยตรง ให้เปิดผ่าน URL ของ Flask เท่านั้น
 
 - หน้าเว็บหลัก: `GET /` (รองรับ query string เช่น `/?case=EE03` หรือ
   `/?case=EE08&device=emos&bias=divider&...`)
@@ -164,6 +184,8 @@ python -m src.cli demo       # ตรวจ Lab 05 เดิม → 6/6 cases PA
 
 ```text
 jfet-analyzer/
+├── app.py                    # entry point ทางเลือก (`python app.py`, `flask --app app run`)
+├── run.bat                   # ทางลัดบน Windows: ตรวจ dependency แล้วเริ่มเซิร์ฟเวอร์
 ├── README.md
 ├── requirements.txt          # Flask + matplotlib
 ├── src/
@@ -171,7 +193,7 @@ jfet-analyzer/
 │   ├── cases.py              # ค่าอ้างอิง EE01–EE09 + SUPPORTED
 │   ├── charts.py             # SVG: Transfer × Bias, Load Line, Sensitivity
 │   ├── schematic.py          # SVG schematic แยก JFET / d-MOSFET / e-MOSFET
-│   ├── webapp.py             # Flask routes: /, /api/solve, /health
+│   ├── webapp.py             # Flask routes: /, /api/solve, /health + main() (auto-port)
 │   ├── verify_lab06.py       # ตรวจ EE01–EE09, model limits, sensitivity direction
 │   ├── verify_web.py         # ตรวจ Web UI/API/HTML/SVG ผ่าน Flask test client
 │   ├── jfet_model.py         # (Lab 05) Transfer model + กราฟ matplotlib

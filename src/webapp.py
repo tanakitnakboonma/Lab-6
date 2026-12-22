@@ -1,11 +1,31 @@
-"""Flask web interface for the Lab 06 FET Bias & Q-Point Analyzer."""
+"""Flask web interface for the Lab 06 FET Bias & Q-Point Analyzer.
+
+Start the server from the repository root with either command:
+    python -m src.webapp
+    python src/webapp.py
+"""
 
 from __future__ import annotations
 
 import math
+import os
+import socket
+import sys
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request
+try:
+    from flask import Flask, jsonify, render_template, request
+except ModuleNotFoundError as exc:  # pragma: no cover - only when Flask is missing
+    raise SystemExit(
+        "Flask is not installed. Run this first:\n"
+        "    python -m pip install -r requirements.txt"
+    ) from exc
+
+if __package__ in (None, ""):
+    # Support `python src/webapp.py` and IDE "Run" buttons. The canonical command
+    # is still `python -m src.webapp`, which keeps `__package__ == "src"`.
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    __package__ = "src"
 
 from .cases import CASES, CASE_BY_ID
 from .charts import loadline_svg, sensitivity_svg, transfer_svg
@@ -325,5 +345,40 @@ def health():
     return jsonify({"status": "ok", "lab": "06", "cases": len(CASES)})
 
 
+def _port_free(host: str, port: int) -> bool:
+    """Return True when a local TCP port can be bound right now."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        try:
+            probe.bind((host, port))
+        except OSError:
+            return False
+    return True
+
+
+def _pick_port(host: str, preferred: int, tries: int = 20) -> int:
+    """Use the preferred port, or the next free port if it is already taken."""
+    for port in range(preferred, preferred + tries):
+        if _port_free(host, port):
+            return port
+    raise SystemExit(
+        f"No free TCP port in range {preferred}-{preferred + tries - 1} on {host}. "
+        "Close the program that is using it, or set the PORT environment variable."
+    )
+
+
+def main() -> None:
+    host = os.environ.get("HOST", "127.0.0.1")
+    try:
+        preferred = int(os.environ.get("PORT", "5000"))
+    except ValueError:
+        preferred = 5000
+    port = _pick_port(host, preferred)
+    if port != preferred:
+        print(f"* Port {preferred} is already in use; switching to port {port}.")
+    print(f"* Lab 06 FET Bias & Q-Point Analyzer -> http://{host}:{port}")
+    print("* Press Ctrl+C to stop the server.")
+    app.run(host=host, port=port, debug=False, use_reloader=False)
+
+
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    main()
