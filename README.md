@@ -1,6 +1,7 @@
 # jfet-analyzer — Lab 05 → Lab 06
 
-> **Repository:** <https://github.com/tanakitnakboonma/Lab-5>
+> **Repository (Lab 06):** <https://github.com/tanakitnakboonma/Lab-6>
+> **Repository Lab 05 เดิม (จุดเริ่มต้นของโปรเจกต์):** <https://github.com/tanakitnakboonma/Lab-5>
 > **ผู้จัดทำ:** Tanakit Nakboonma (6806477) · ENG29 2121 Computer Programming for Electrical Engineers
 > งานเดี่ยว · ภาค 2/2569
 
@@ -272,7 +273,8 @@ Result           : VALID - the Shockley saturation model applies.
 
 ## การส่งงาน
 
-- Repository URL: **<https://github.com/tanakitnakboonma/Lab-5>** (branch `main`)
+- Repository URL: **<https://github.com/tanakitnakboonma/Lab-6>** (branch `main`)
+- พัฒนาต่อยอดจาก Lab 05: <https://github.com/tanakitnakboonma/Lab-5>
 - วิธีเปิดระบบ: `python -m pip install -r requirements.txt` แล้ว `python -m src.webapp`
   → เปิด <http://127.0.0.1:5000>
 - Commit SHA ล่าสุดดูได้จาก `git rev-parse HEAD` หรือหน้า Commits ของ Repository

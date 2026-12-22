@@ -3,7 +3,8 @@
 เอกสารนี้บันทึก **หลักฐานทางวิศวกรรม electronics** ของ Web App ที่พัฒนาต่อยอดจาก
 Repository Lab 05 (`jfet-analyzer`) ตามใบงาน Lab 06 (ENG29 2121)
 
-- Repository: <https://github.com/tanakitnakboonma/Lab-5>
+- Repository (Lab 06): <https://github.com/tanakitnakboonma/Lab-6>
+- Repository Lab 05 เดิม (จุดเริ่มต้นของโปรเจกต์): <https://github.com/tanakitnakboonma/Lab-5>
 - ผู้จัดทำ: Tanakit Nakboonma (6806477) — งานเดี่ยว
 - วันที่ตรวจ: 22 ธันวาคม 2569
 - สภาพแวดล้อม: Windows, Python 3.12.7, Flask 3.1.3, matplotlib 3.11.1
