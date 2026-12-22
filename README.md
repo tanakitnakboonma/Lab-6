@@ -12,6 +12,10 @@ DC Q-point ของ **JFET, d-MOSFET และ e-MOSFET** ผ่านวงจ
 
 ![หน้าเว็บ EE02 — JFET Self-Bias](docs/screenshots/ee02_fullpage.jpg)
 
+ภาพหน้าจอ **full page** ของทั้ง 9 กรณี (EE01–EE09) อยู่ใน
+[`docs/screenshots/`](docs/screenshots/) ในชื่อ `ee01_fullpage.jpg` … `ee09_fullpage.jpg`
+(ความกว้าง 1481 px ครบทุกส่วนของหน้า: ฟอร์มอินพุต, การ์ด Q, Schematic, กราฟ, สมการ และ Sensitivity)
+
 ---
 
 ## Lab 06 — FET Bias & Q-Point Analyzer (Web App)
@@ -147,7 +151,7 @@ python -m src.cli demo       # ตรวจ Lab 05 เดิม → 6/6 cases PA
 
 | การตรวจ | หลักฐาน |
 |---|---|
-| Coverage EE01–EE09 | ตารางด้านบน + ภาพ `ee01_result.jpg`, `ee04_charts.jpg`, `ee05_result.jpg`, `ee06_result.jpg`, `ee07_charts.jpg`, `ee08_result.jpg`, `ee09_charts.jpg` |
+| Coverage EE01–EE09 | ตารางด้านบน + ภาพ full page `ee01_fullpage.jpg`–`ee09_fullpage.jpg` + ภาพเจาะส่วน `ee01_result.jpg`, `ee04_charts.jpg`, `ee05_result.jpg`, `ee06_result.jpg`, `ee07_charts.jpg`, `ee08_result.jpg`, `ee09_charts.jpg` |
 | Equation Consistency | เอกสารข้อ 2: คำนวณมือ EE02 (JFET), EE03 (JFET divider), EE04/EE06 (d-MOSFET), EE07/EE08/EE09 (e-MOSFET) เทียบกับผลโปรแกรม + ภาพ `ee03_equations.jpg` |
 | Graphical Q-point | ภาพ `ee02_fullpage.jpg` (Q สีน้ำเงิน `Q-point` บน Transfer × Bias และ Load Line), `ee03_charts.jpg`, `ee08_charts.jpg`, `ee09_charts.jpg`; กรณี Cutoff/Ohmic ใช้จุดสีส้ม `Q (not validated)` (`ee07_cutoff_charts.jpg`, `ee02_ohmic_charts.jpg`) |
 | Sensitivity | ภาพ `ee03_sensitivity.jpg`, `ee07_sensitivity.jpg` (Valid Q vs Not validated), `ee02_ohmic_sensitivity.jpg`, `ee07_cutoff_sensitivity.jpg`; EE03 RS 0.5→2 kΩ ให้ IDQ 6.686→2.404 mA; EE08 VT 1.4→2.6 V ให้ IDQ 2.621→1.424 mA; EE07 VG 3→4.5 V ให้ IDQ 1.0→6.25 mA และ VG 5 V เป็น INVALID (VDS = −3 V); RG ไม่เปลี่ยน Q |

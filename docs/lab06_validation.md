@@ -36,6 +36,17 @@ Repository Lab 05 (`jfet-analyzer`) ตามใบงาน Lab 06 (ENG29 2121)
 | EE08 | e-MOSFET | Divider | VDD=15, RD=2, RS=0.5, R1=200, R2=100, VT=2, K=0.5 | 2.000 | 4.000 | 10.000 | 5.000 / 1.000 / 11.000 | 2.000 | SATURATION | [ee08_result.jpg](screenshots/ee08_result.jpg) |
 | EE09 | e-MOSFET | Feedback | VDD=12, RD=2, VT=2, K=1 (Gate ต่อ Drain ผ่าน RG) | 4.000 | 4.000 | 4.000 | 4.000 / 0.000 / 4.000 | 2.000 | SATURATION | [ee09_charts.jpg](screenshots/ee09_charts.jpg) |
 
+ภาพเต็มหน้า (full page, ความกว้าง 1481 px ตามความสูงจริงของหน้า) ของทั้ง 9 กรณี:
+[EE01](screenshots/ee01_fullpage.jpg) ·
+[EE02](screenshots/ee02_fullpage.jpg) ·
+[EE03](screenshots/ee03_fullpage.jpg) ·
+[EE04](screenshots/ee04_fullpage.jpg) ·
+[EE05](screenshots/ee05_fullpage.jpg) ·
+[EE06](screenshots/ee06_fullpage.jpg) ·
+[EE07](screenshots/ee07_fullpage.jpg) ·
+[EE08](screenshots/ee08_fullpage.jpg) ·
+[EE09](screenshots/ee09_fullpage.jpg)
+
 **หมายเหตุการเลือกค่า EE01 และ EE05** (กรณีที่ใบงานให้เลือกเอง)
 
 - **EE01 (JFET Fixed Bias):** เลือก `VGS = VG = −2 V` ซึ่งเป็นค่าเดียวกับ Q-point ของ
@@ -723,7 +734,15 @@ Region และความสมเหตุสมผลของ Node Voltage
 |---|---|
 | `ee01_inputs.jpg` | หน้า UI: case chips EE01–EE09, ฟอร์ม Device & Bias, พารามิเตอร์, Parameter study, ปุ่ม demo |
 | `ee01_result.jpg` | EE01 JFET Fixed: การ์ด Q, Node Voltages, Schematic |
-| `ee02_fullpage.jpg` | EE02 JFET Self-Bias ทั้งหน้า: Q, Schematic, กราฟ 2 ภาพ (Transfer × Bias, Load Line), สมการ 6 ขั้นพร้อมข้อตกลงอ้างอิงกราวด์, Sensitivity |
+| `ee01_fullpage.jpg` | **Full page** EE01 JFET Fixed: ฟอร์มอินพุต, การ์ด Q/Node Voltages, Schematic, กราฟ Transfer × Bias + Load Line, สมการ 6 ขั้น, Sensitivity (sweep VG) |
+| `ee02_fullpage.jpg` | **Full page** EE02 JFET Self-Bias: Q, Schematic, กราฟ 2 ภาพ (Transfer × Bias, Load Line), สมการ 6 ขั้นพร้อมข้อตกลงอ้างอิงกราวด์, Sensitivity (sweep RS) |
+| `ee03_fullpage.jpg` | **Full page** EE03 JFET Divider: Q(−1.127 V, 4.127 mA), Schematic R1/R2/RS, กราฟ 2 ภาพ, สมการ 7 ขั้น, Sensitivity (sweep RS) |
+| `ee04_fullpage.jpg` | **Full page** EE04 d-MOSFET Fixed: VGS = +1 V (enhancement mode), Q(1 V, 12.5 mA), กราฟ 2 ภาพ, สมการ, Sensitivity (sweep VG) |
+| `ee05_fullpage.jpg` | **Full page** EE05 d-MOSFET Self-Bias: Q(−2 V, 2 mA), Schematic พร้อม RG, กราฟ 2 ภาพ, สมการ, Sensitivity (sweep RS) |
+| `ee06_fullpage.jpg` | **Full page** EE06 d-MOSFET Divider: Q(0.747 V, 11.266 mA), Note โหมด enhancement, กราฟ 2 ภาพ, สมการ 7 ขั้น, Sensitivity (sweep RS) |
+| `ee07_fullpage.jpg` | **Full page** EE07 e-MOSFET Fixed: Q(4 V, 4 mA), กราฟ 2 ภาพ, สมการ 6 ขั้น, Sensitivity (sweep VG) แสดง `Not validated` ที่ VG = 5 V |
+| `ee08_fullpage.jpg` | **Full page** EE08 e-MOSFET Divider: Q(4 V, 2 mA), กราฟ 2 ภาพ, สมการ 7 ขั้น, Sensitivity (sweep RS) |
+| `ee09_fullpage.jpg` | **Full page** EE09 e-MOSFET Drain Feedback: Q(4 V, 4 mA), Schematic RG จาก Drain ถึง Gate, กราฟ 2 ภาพ, สมการ 6 ขั้น, Sensitivity (sweep VT) |
 | `ee03_charts.jpg` | EE03 JFET Divider: Transfer × Bias Line และ Load Line |
 | `ee03_equations.jpg` | EE03: ข้อตกลงหน่วย/กราวด์ 0 V/หลักการเลือกราก + สมการและขั้นตอนแทนค่าครบ 7 ขั้น |
 | `ee03_sensitivity.jpg` | EE03: กราฟ Sensitivity ของ `IDQ` ต่อ `RS` |
